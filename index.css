@@ -423,7 +423,7 @@ button:active {
             /* spacing between logos */
             overflow-x: auto;
             overflow-y: hidden;
-            padding: 8px 0;
+            padding: 8px;
             scroll-behavior: smooth;
             flex-wrap: wrap;
         }
