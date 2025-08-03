@@ -40,6 +40,46 @@ images.forEach((img) => {
   });
 });
 
+const imageArray = [
+  "/Images/Hero-Img.svg",
+  " /Images/Footer-img.svg",
+  "/Images/Curocel.png",
+  "/Images/Hero-Img.svg",
+  "/Images/Hero.svg",
+  "/Images/One.svg",
+  "/Images/Two.svg",
+  "/Images/Hero-Img.svg",
+  "/Images/Hero-Img.svg",
+];
+
+let currentIndex = 0;
+const imageElement = document.getElementById("Image_inner");
+const leftButton = document.querySelector(".Carousel_arrow_left");
+const rightButton = document.querySelector(".Carousel_arrow_right");
+
+// Update image function
+function updateImage() {
+  imageElement.src = imageArray[currentIndex];
+}
+
+// Left arrow click
+leftButton.addEventListener("click", () => {
+  currentIndex = (currentIndex - 1 + imageArray.length) % imageArray.length;
+  updateImage();
+});
+
+// Right arrow click
+rightButton.addEventListener("click", () => {
+  currentIndex = (currentIndex + 1) % imageArray.length;
+  updateImage();
+});
+
+// Optional: preload all images for smooth transition
+imageArray.forEach((src) => {
+  const img = new Image();
+  img.src = src;
+});
+
 const points = [
   "Leak-Proof Fusion Joints",
   "Chemical Resistance",
@@ -86,15 +126,45 @@ logos.map((logoUrl) => {
   logosContainer.appendChild(img);
 });
 
-const dummyBoxes = Array.from({ length: 5 }); // Creates 10 boxes
+// const dummyBoxes = Array.from({ length: 5 }); // Creates 10 boxes
 
+// const boxesContainer = document.getElementById("Boxes");
+
+// dummyBoxes.map(() => {
+//   const box = document.createElement("div");
+//   box.className = "box";
+//   boxesContainer.appendChild(box);
+// });
 const boxesContainer = document.getElementById("Boxes");
 
-dummyBoxes.map(() => {
+const imageArrayBoxes = [ 
+  "/Images/Hero-Img.svg",
+  "/Images/Footer-img.svg",
+  "/Images/Curocel.png",
+  "/Images/Hero-Img.svg",
+  "/Images/Hero.svg",
+  "/Images/One.svg",
+  "/Images/Two.svg",
+  "/Images/Hero-Img.svg",
+  "/Images/Hero-Img.svg"
+];
+
+const uniqueImages = [...new Set(imageArrayBoxes)];
+
+const selectedImages = uniqueImages.slice(0, 5);
+
+selectedImages.forEach((imgSrc) => {
   const box = document.createElement("div");
   box.className = "box";
+
+  const img = document.createElement("img");
+  img.src = imgSrc;
+  img.alt = "Box Image";
+
+  box.appendChild(img);
   boxesContainer.appendChild(box);
 });
+
 
 const industriesData = [
   {
@@ -284,3 +354,44 @@ cards.forEach((card) => {
   `;
   containerPiping.appendChild(cardEl);
 });
+
+
+ const testimonials = [
+    {
+      text: "Excellent support for specialized applications. The durability and performance of Meera's fishnet processing equipment has significantly improved our marine product quality.",
+      name: "Carlos Mendoza",
+      role: "Operations Manager",
+      image: "https://i.pravatar.cc/40?img=2"
+    },
+    {
+      text: "Provides the exact specifications we need! Their understanding of automotive textile requirements is exceptional.",
+      name: "Rajesh Kumar",
+      role: "Manufacturing Head",
+      image: "https://i.pravatar.cc/40?img=3"
+    },
+    {
+      text: "Revolutionized our FIBC production efficiency! Meera's TFO machines deliver consistent yarn strength critical for our bulk liner applications.",
+      name: "Johann Mueller",
+      role: "Production Director",
+      image: "https://i.pravatar.cc/40?img=4"
+    }
+  ];
+
+  const testimonialContainer = document.getElementById("testimonialContainer");
+
+  testimonials.forEach(({ text, name, role, image }) => {
+    const card = document.createElement("article");
+    card.className = "testimonial-card";
+    card.innerHTML = `
+      <div class="quote">❝</div>
+      <p class="testimonial-text">${text}</p>
+      <div class="testimonial-author">
+        <img src="${image}" alt="Photo of ${name}" class="author-img" />
+        <div class="author-details">
+          <div class="author-name">${name}</div>
+          <div class="author-role">${role}</div>
+        </div>
+      </div>
+    `;
+    testimonialContainer.appendChild(card);
+  });
